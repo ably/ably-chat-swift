@@ -160,12 +160,12 @@ Example:
 
 ## Validate website doc snippets
 
-To validate that the web documentation code snippets are accurate and up-to-date with the SDK source code, run the following prompt against a locally cloned copy of the [ably/docs](https://github.com/ably/docs) repository and this SDK repository.
+To validate that the web documentation code snippets are accurate and up-to-date with the SDK source code, run the following prompt against a local clone of ably/website, the private repository that holds the docs source in `apps/docs` (Ably staff only), and this SDK repository.
 
 > [!IMPORTANT]
 > This prompt should be run with the most powerful LLM available to you (e.g. Claude Opus, GPT-5, etc.) for the best results.
 
-Replace `{DOCS_PATH}` with the path to your local clone of the [ably/docs](https://github.com/ably/docs) repository and `{SDK_PATH}` with the path to your local clone of the [ably-chat-swift](https://github.com/ably/ably-chat-swift) SDK repository. Ensure both the local `ably/docs` and `ably-chat-swift` repositories are on the `main` branch and in sync with the remote.
+Replace `{DOCS_PATH}` with the path to `apps/docs` in your local clone of ably/website and `{SDK_PATH}` with the path to your local clone of the [ably-chat-swift](https://github.com/ably/ably-chat-swift) SDK repository. Ensure both the local `ably/website` and `ably-chat-swift` repositories are on the `main` branch and in sync with the remote.
 
 ```text
 Verify all `swift` annotated code snippets in `.mdx` files located at `{DOCS_PATH}/src/pages/docs/chat` against the `ably-chat-swift` source code repository at `{SDK_PATH}`.
@@ -217,10 +217,10 @@ For each release, the following needs to be done:
 - From the newly generated changes remove everything that don't make much sense to the library user
 - Copy the final list of changes to the top of the `CHANGELOG.md` file. Modify as necessary to fit the existing format of this file
 - Commit these changes and push to the origin `git add CHANGELOG.md && git commit -m "Update change log." && git push -u origin release/x.x.x`
-- If you've deprecated any public methods or properties, changed public interfaces, or are uncertain about the impact of your updates, run the [Validate website doc snippets](#validate-website-doc-snippets) task locally. This will verify that the `swift` code snippets in the web documentation (https://github.com/ably/docs) are accurate and aligned with the current SDK source. Review the generated report and address any issues it identifies.
-- Create a PR on the [website docs](https://github.com/ably/docs) that updates the SDK version in the setup/installation guide. Additionally, include fixes for any documentation issues identified in the previous step. Even if there are no public API changes, a PR must still be created to update the SDK version.
+- If you've deprecated any public methods or properties, changed public interfaces, or are uncertain about the impact of your updates, run the [Validate website doc snippets](#validate-website-doc-snippets) task locally. This will verify that the `swift` code snippets in the web documentation (`apps/docs` in ably/website) are accurate and aligned with the current SDK source. Review the generated report and address any issues it identifies.
+- Create a PR in ably/website, under `apps/docs`, that updates the SDK version in the setup/installation guide. Additionally, include fixes for any documentation issues identified in the previous step. Even if there are no public API changes, a PR must still be created to update the SDK version.
 - Make a pull request against `main` and await approval of reviewer(s)
 - Once approved and/or any additional commits have been added, merge the PR
 - After merging the PR, wait for all CI jobs for `main` to pass.
 - Publish your drafted release (refer to previous releases for release notes format)
-- Merge any [website docs](https://github.com/ably/docs) PRs related to the changes.
+- Merge any docs PRs in ably/website related to the changes.
